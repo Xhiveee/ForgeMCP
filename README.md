@@ -1,0 +1,10 @@
+| Tool | Purpose |
+| --- | --- |
+| `gradle_tasks()` | List Gradle tasks from the trusted Forge 1.20.1 MDK. |
+| `gradle_run(task, runner="wrapper")` | Run one validated Gradle task with the project wrapper, or system Gradle only when explicitly selected. |
+| `prepare_sources()` | Resolve the exact version-mapped Forge/Minecraft sources archive through Gradle. |
+| `search_source(query, package="", offset=0, limit=30)` | Search class paths and Java source text in the resolved sources archive. |
+| `read_source(class_name, start_line=1, end_line=120)` | Read exact line ranges for top-level or nested classes from the resolved sources archive. |
+| `forge_docs_search(query)` | Search official Forge 1.20.1 documentation paths from the sitemap. |
+| `forge_docs_read(path, offset=0)` | Read an official Forge 1.20.1 documentation article, including code examples. |
+| `opengl_reference(symbol, offset=0)` | Read Khronos OpenGL/GLSL reference text and matching LWJGL 3.3.1 Java signatures when cached. |

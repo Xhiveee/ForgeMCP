@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forge-mcp"
+version = "0.1.0"
+description = "MCP server for Forge 1.20.1 source, Gradle and reference lookup"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["mcp>=1.0,<2"]
+license = {text = "MIT"}
+
+[project.scripts]
+forge-mcp = "forge_mcp.server:main"
+
+[tool.setuptools.packages.find]
+include = ["forge_mcp*"]
