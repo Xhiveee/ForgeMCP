@@ -12,7 +12,7 @@ dependencies = ["mcp>=1.0,<2"]
 license = {text = "MIT"}
 
 [project.scripts]
-forge-mcp = "forge_mcp.server:main"
+forge-mcp = "tools.server:main"
 
 [tool.setuptools.packages.find]
-include = ["forge_mcp*"]
+include = ["tools"]
