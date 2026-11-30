@@ -197,9 +197,9 @@ def read_source(config, class_name, start_line=1, end_line=120, explicit_archive
         normalized, candidates = _candidate_names(class_name)
     except ValueError as exc:
         return {"ok": False, "error": str(exc)}
-    if not isinstance(start_line, int) or not isinstance(end_line, int) or start_line < 1 or end_line < start_line:
+    if not isinstance(start_line, int) or start_line < 1 or (end_line is not None and (not isinstance(end_line, int) or end_line < start_line)):
         return {"ok": False, "error": "invalid line range"}
-    if end_line - start_line + 1 > _MAX_READ_LINES:
+    if end_line is not None and end_line - start_line + 1 > _MAX_READ_LINES:
         return {"ok": False, "error": f"line range is limited to {_MAX_READ_LINES} lines"}
     try:
         archive = _archive_path(config, explicit_archive)
@@ -221,7 +221,7 @@ def read_source(config, class_name, start_line=1, end_line=120, explicit_archive
         lines = zf.read(path).decode("utf-8", "replace").splitlines()
     if start_line > len(lines):
         return {"ok": False, "error": f"start_line {start_line} is beyond end of file ({len(lines)} lines)", "path": path}
-    end = min(end_line, len(lines))
+    end = len(lines) if end_line is None else min(end_line, len(lines))
     return {
         "ok": True,
         "class_name": normalized,

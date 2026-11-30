@@ -61,6 +61,14 @@ def read_source(class_name: str, start_line: int = 1, end_line: int = 120) -> di
 
 
 @mcp.tool()
+def read_class(class_name: str) -> dict[str, Any]:
+    """Read the entire Java source file containing a class, without pagination."""
+    if _config is None:
+        return _unconfigured()
+    return sources.read_source(_config, class_name, 1, None, _explicit_sources)
+
+
+@mcp.tool()
 def forge_docs_search(query: str) -> dict[str, Any]:
     return reference.forge_docs_search(query)
 
