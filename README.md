@@ -17,3 +17,6 @@
 | `png_to_svg(path, output_path)` | Convert a small PNG (max 128px per side) to an editable SVG. |
 | `validate_assets()` | Check model/blockstate references, name rules, PNG sizes and animation `.mcmeta` frames under `src/main/resources/assets`. |
 | `model_uv_regions(path)` | Map each model face UV to its pixel rectangle on the texture. |
+| `mixin_docs(query="", page="", offset=0)` | Find official SpongePowered Mixin wiki pages by keyword, or read a page's Markdown source. |
+
+The Mixin lookup searches selected pages from the [official SpongePowered wiki](https://github.com/SpongePowered/Mixin/wiki), not a catalog of every mod's mixins. For Forge setup, search for `Forge setup`. For a small real-world injection example, see [Fabric's ExampleMixin.java](https://github.com/FabricMC/fabric-example-mod/blob/1.20/src/main/java/com/example/mixin/ExampleMixin.java) (not Forge setup). Verify target classes and signatures for your project's mappings with `search_source` and `read_source`.

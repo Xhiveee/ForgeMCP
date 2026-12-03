@@ -142,6 +142,12 @@ def opengl_reference(symbol: str, offset: int = 0) -> dict[str, Any]:
     return reference.opengl_reference(symbol, offset)
 
 
+@mcp.tool()
+def mixin_docs(query: str = "", page: str = "", offset: int = 0) -> dict[str, Any]:
+    """Find official SpongePowered Mixin pages by keyword, or read Markdown for a returned page slug."""
+    return reference.mixin_docs(query, page, offset)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="forge-mcp")
     parser.add_argument("project_dir", type=Path)

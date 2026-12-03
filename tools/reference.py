@@ -9,10 +9,19 @@ from xml.etree import ElementTree
 
 from .sources import gradle_user_home
 
-_USER_AGENT = "Mozilla/5.0 ForgeMCP/0.1"
+_USER_AGENT = "ForgeMCP"
 _PAGE_SIZE = 8000
 _sitemap_cache = None
 _lwjgl_cache = {}
+_MIXIN_WIKI = "https://github.com/SpongePowered/Mixin/wiki/"
+_MIXIN_RAW = "https://raw.githubusercontent.com/wiki/SpongePowered/Mixin/"
+_MIXIN_PAGES = {
+    "Advanced-Mixin-Usage---Callback-Injectors": "inject callback cancellable CallbackInfo target method",
+    "Injection-Point-Reference": "At HEAD RETURN TAIL INVOKE FIELD NEW ordinal slice shift",
+    "Mixin-Java-System-Properties": "debug export verbose audit troubleshooting",
+    "Mixins-on-Minecraft-Forge": "setup Gradle MixinGradle configuration config refmap annotation processor",
+    "Introduction-to-Mixins---Obfuscation-and-Mixins": "mapping mappings remap obfuscation refmap",
+}
 
 
 class _ValidatedRedirect(urllib.request.HTTPRedirectHandler):
@@ -254,4 +263,37 @@ def opengl_reference(symbol, offset=0):
             "opengl_4_6_core": "https://registry.khronos.org/OpenGL/specs/gl/glspec46.core.pdf",
             "glsl_4_60": "https://registry.khronos.org/OpenGL/specs/gl/GLSLangSpec.4.60.pdf",
         },
+    }
+
+
+def mixin_docs(query, page="", offset=0):
+    if not page:
+        needle = query.strip().casefold()
+        if not needle:
+            return {"ok": False, "error": "query must be non-empty"}
+        results = [
+            {"page": slug, "url": _MIXIN_WIKI + slug}
+            for slug, keywords in _MIXIN_PAGES.items()
+            if all(word in (slug + " " + keywords).casefold() for word in needle.split())
+        ]
+        return {"ok": True, "results": results}
+    if page not in _MIXIN_PAGES:
+        return {"ok": False, "error": f"unknown Mixin documentation page: {page}"}
+    expected = _MIXIN_RAW + page + ".md"
+
+    def validate(url):
+        if url != expected:
+            raise ValueError("blocked Mixin documentation redirect")
+
+    try:
+        text, next_offset, has_more = _page(_fetch(expected, validate), offset)
+    except (ValueError, OSError) as exc:
+        return {"ok": False, "error": str(exc)}
+    return {
+        "ok": True,
+        "page": page,
+        "url": _MIXIN_WIKI + page,
+        "text": text,
+        "next_offset": next_offset,
+        "has_more": has_more,
     }
