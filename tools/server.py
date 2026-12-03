@@ -2,7 +2,7 @@ import argparse
 from pathlib import Path
 from typing import Any
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.fastmcp import FastMCP, Image
 
 from . import images, reference, sources
 from .gradle import parse_tasks, run_gradle
@@ -93,6 +93,38 @@ def image_pixels(path: str, x: int = 0, y: int = 0, width: int = 16, height: int
 def svg_to_png(output_path: str, svg: str = "", svg_path: str = "", width: int = 16, height: int = 16, crisp: bool = True) -> dict[str, Any]:
     """Render SVG markup (svg) or a project SVG file (svg_path) to a PNG of width x height inside the project and return its image_info. crisp disables antialiasing for pixel art; use a viewBox such as "0 0 16 16" with 1x1 rects per pixel."""
     return _image_call(images.svg_to_png, output_path, svg, svg_path, width, height, crisp)
+
+
+@mcp.tool()
+def image_preview(path: str, scale: int = 16, tiled: bool = False) -> Image:
+    """Return a nearest-neighbor enlarged view of a project image; tiled=True shows 2x2 repetition to judge seams."""
+    if _config is None:
+        raise ValueError("server is not configured with a trusted project_dir")
+    return Image(data=images.image_preview(_config["root"], path, scale, tiled), format="png")
+
+
+@mcp.tool()
+def png_resize(path: str, output_path: str, width: int, height: int, smooth: bool = False) -> dict[str, Any]:
+    """Resize a project PNG into output_path; nearest-neighbor by default (keeps pixel art sharp)."""
+    return _image_call(images.png_resize, path, output_path, width, height, smooth)
+
+
+@mcp.tool()
+def png_to_svg(path: str, output_path: str) -> dict[str, Any]:
+    """Convert a small PNG (max 128px per side) to an editable SVG made of 1px-high rects with crispEdges."""
+    return _image_call(images.png_to_svg, path, output_path)
+
+
+@mcp.tool()
+def validate_assets() -> dict[str, Any]:
+    """Check src/main/resources/assets: model texture/parent refs, blockstate model refs (exact case), name rules, PNG sizes and .mcmeta animation frames."""
+    return _image_call(images.validate_assets)
+
+
+@mcp.tool()
+def model_uv_regions(path: str) -> dict[str, Any]:
+    """For a project block/item model JSON, list each element face with its UV and the matching pixel rectangle on the texture."""
+    return _image_call(images.model_uv_regions, path)
 
 
 @mcp.tool()

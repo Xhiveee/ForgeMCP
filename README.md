@@ -12,3 +12,8 @@
 | `image_info(path)` | Inspect a project PNG: size, power of two, alpha usage, opaque bounding box, palette, tiling edge mismatch. |
 | `image_pixels(path, x=0, y=0, width=16, height=16)` | Show a region (max 64x64) as a character grid with coordinate rulers and a color legend. |
 | `svg_to_png(output_path, svg="", svg_path="", width=16, height=16, crisp=True)` | Render SVG markup or a project SVG file to a PNG inside the project and return its `image_info`. |
+| `image_preview(path, scale=16, tiled=False)` | Return an enlarged nearest-neighbor view of an image, optionally 2x2 tiled to check seams. |
+| `png_resize(path, output_path, width, height, smooth=False)` | Resize a project PNG, nearest-neighbor by default. |
+| `png_to_svg(path, output_path)` | Convert a small PNG (max 128px per side) to an editable SVG. |
+| `validate_assets()` | Check model/blockstate references, name rules, PNG sizes and animation `.mcmeta` frames under `src/main/resources/assets`. |
+| `model_uv_regions(path)` | Map each model face UV to its pixel rectangle on the texture. |
