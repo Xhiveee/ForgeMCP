@@ -9,3 +9,6 @@
 | `forge_docs_search(query)` | Search official Forge 1.20.1 documentation paths from the sitemap. |
 | `forge_docs_read(path, offset=0)` | Read an official Forge 1.20.1 documentation article, including code examples. |
 | `opengl_reference(symbol, offset=0)` | Read Khronos OpenGL/GLSL reference text and matching LWJGL 3.3.1 Java signatures when cached. |
+| `image_info(path)` | Inspect a project PNG: size, power of two, alpha usage, opaque bounding box, palette, tiling edge mismatch. |
+| `image_pixels(path, x=0, y=0, width=16, height=16)` | Show a region (max 64x64) as a character grid with coordinate rulers and a color legend. |
+| `svg_to_png(output_path, svg="", svg_path="", width=16, height=16, crisp=True)` | Render SVG markup or a project SVG file to a PNG inside the project and return its `image_info`. |
